@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wizarding World Mini-App</title>
+    <style>
+        body {
+            background-color: #1a1625;
+            color: #f4f1ea;
+            font-family: Georgia, "Times New Roman", serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .top-link {
+            margin-bottom: 20px;
+        }
+        .top-link a {
+            color: #f4c430;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+        .top-link a:hover {
+            text-decoration: underline;
+        }
+        .app-card {
+            background-color: #262036;
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        h1 {
+            color: #f4c430;
+            margin-top: 0;
+        }
+        .question-box {
+            margin: 20px 0;
+            text-align: left;
+        }
+        .question-box p {
+            font-weight: bold;
+            color: #f4c430;
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        button {
+            background-color: #d4af37;
+            color: #1a1625;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #f4c430;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 8px;
+            background-color: #1f1a2d;
+            border: 1px solid #4a3f66;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-link">
+        <a href="scratch.html">&larr; Back to Harry Potter Scratch Page</a>
+    </div>
+
+    <div class="app-card">
+        <h1>The Sorting Hat &amp; Spell Quiz</h1>
+        <p>Answer the questions below to discover your Hogwarts House and test your Wizarding World knowledge!</p>
+
+        <div class="question-box">
+            <p>1. Which quality do you value most?</p>
+            <label><input type="radio" name="q1" value="Gryffindor"> Bravery and standing up for others</label>
+            <label><input type="radio" name="q1" value="Ravenclaw"> Curiosity and love of learning</label>
+            <label><input type="radio" name="q1" value="Hufflepuff"> Loyalty and kindness</label>
+            <label><input type="radio" name="q1" value="Slytherin"> Ambition and determination</label>
+        </div>
+
+        <div class="question-box">
+            <p>2. Pick a Hogwarts class to attend first:</p>
+            <label><input type="radio" name="q2" value="Gryffindor"> Defense Against the Dark Arts</label>
+            <label><input type="radio" name="q2" value="Ravenclaw"> Charms</label>
+            <label><input type="radio" name="q2" value="Hufflepuff"> Herbology</label>
+            <label><input type="radio" name="q2" value="Slytherin"> Potions</label>
+        </div>
+
+        <div class="question-box">
+            <p>3. Bonus Trivia: Which spell is used to disarm an opponent?</p>
+            <label><input type="radio" name="trivia" value="wrong"> Lumos</label>
+            <label><input type="radio" name="trivia" value="correct"> Expelliarmus</label>
+            <label><input type="radio" name="trivia" value="wrong"> Wingardium Leviosa</label>
+        </div>
+
+        <button onclick="sortMe()">Reveal My House</button>
+
+        <div class="result-box" id="result"></div>
+    </div>
+
+    <script>
+        function sortMe() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const trivia = document.querySelector('input[name="trivia"]:checked');
+            const resultDiv = document.getElementById('result');
+
+            if (!q1 || !q2 || !trivia) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = '<strong>Please answer all three questions first!</strong>';
+                return;
+            }
+
+            const counts = { Gryffindor: 0, Ravenclaw: 0, Hufflepuff: 0, Slytherin: 0 };
+            counts[q1.value]++;
+            counts[q2.value]++;
+
+            let topHouse = q1.value;
+            if (counts[q2.value] > counts[topHouse]) {
+                topHouse = q2.value;
+            }
+
+            const descriptions = {
+                Gryffindor: "You belong in Gryffindor, where dwell the brave at heart!",
+                Ravenclaw: "You belong in Ravenclaw, where those of wit and learning will always find their kind!",
+                Hufflepuff: "You belong in Hufflepuff, where they are just and loyal!",
+                Slytherin: "You belong in Slytherin, where you'll make your real friends and achieve great things!"
+            };
+
+            const triviaMsg = trivia.value === 'correct'
+                ? "&#10004; Bonus Trivia: Correct! Expelliarmus is the Disarming Charm."
+                : "&#10008; Bonus Trivia: Not quite—the Disarming Charm is Expelliarmus.";
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h2>${topHouse}!</h2>
+                <p>${descriptions[topHouse]}</p>
+                <p><em>${triviaMsg}</em></p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
